@@ -30,9 +30,13 @@ class Atom():
         for i in range(anzahl_atome):
             nummer = int(input("Geben Sie die Ordnungszahl des Atoms ein: "))
             verbindungen = int(input("Geben Sie die Anzahl der Verbindungen des Atoms ein: "))
+            verbindliste = []
             for verbindung in range(verbindungen):
-                print("Das Atom "+ atome[nummer - 1]+ " hat eine Verbindung zu: ")
+                print("Das Atom "+ str(i+1) + " ("+ atome[nummer - 1]+ ") hat eine Verbindung zu: ")
                 nummer2 = int(input("Geben Sie die Ordnungszahl des Atoms ein: "))
-                print(atome[nummer2 - 1])
-print(Atom(0).__atom__())
+                verbindliste.append(atome[nummer2 - 1])
+            print("Die Verbindungen des Atoms "+ atome[nummer - 1]+ " sind: "+ str(verbindliste))
+   
+
+
 print(Atom(0).__verbindungen__())
