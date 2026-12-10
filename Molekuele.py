@@ -80,7 +80,7 @@ class Molekuel:
         return None
 
     def nachbarn(self, atom):
-        #Liste vo (Nachbaratom, Bindigsordnig).
+        #Liste vo (Nachbaratom, Bindungsgsordnung).
         ergebnis = []
         for bindung in self.bindungen:
             if bindung.a is atom:
@@ -101,7 +101,7 @@ class Molekuel:
                 )
         return warnungen
 
-    def ausgeben(self):
+    def ausgeben(self): #das isch Funktion zu was uusgää wird
         for atom in self.atome:
             teile = []                              # leeri Liste
             for nachbar, ordnung in self.nachbarn(atom):
@@ -116,6 +116,23 @@ class Molekuel:
                 nachbarn = "keine"
     
             print(str(atom) + " " + atom.name + " -> " + nachbarn)
+    
+    def chiralitaet(self):
+    #cheggt ob Kohlestoff-Atöm chiral sind
+        for atom in self.atome:
+            if atom.ordnungszahl == 6:  # numme Kohlestoff
+                nachbarn = self.nachbarn(atom)
+                if len(nachbarn) == 4:
+                    # lueggt ob alli Nochbore anderst sind
+                    nachbar_ordnungszahlen = [nachbar.ordnungszahl for nachbar, _ in nachbarn]
+                    if len(set(nachbar_ordnungszahlen)) == 4:
+                        print(str(atom) + " ist chiral.")
+                    else:   
+                        print(str(atom) + " ist nicht chiral.") 
+                            #wenn Nochbore nid alli unterschiedlich sind
+                else:
+                    print(str(atom) + " ist nicht chiral.") 
+                        #das isch wenn C nid 4 Nochbore het
 
 
 def frage_zahl(text, minimum, maximum):
@@ -124,14 +141,15 @@ def frage_zahl(text, minimum, maximum):
 
         if not eingabe.isdigit():
             print("Das ist keine Zahl.")
-            continue
+            continue #das lueggt ob es e Zahl isch oder nid,
+                        #wenn nid chasch es wieder iigää
 
         zahl = int(eingabe)
 
         if zahl < minimum or zahl > maximum:
             print("Die Zahl muss zwischen " + str(minimum) + " und " + str(maximum) + " liegen.")
             continue
-
+                #lueggt eifach ob es ide Range isch
         return zahl
 
 
@@ -156,24 +174,10 @@ def molekuel_input():
 
     return mol
 
-def chiralitaet(mol):
-    #cheggt ob Kohlestoff-Atöm chiral sind
-    for atom in mol.atome:
-        if atom.ordnungszahl == 6:  # numme Kohlestoff
-            nachbarn = mol.nachbarn(atom)
-            if len(nachbarn) == 4:
-                # lueggt ob alli Nochbore anderst sind
-                nachbar_ordnungszahlen = [nachbar.ordnungszahl for nachbar, _ in nachbarn]
-                if len(set(nachbar_ordnungszahlen)) == 4:
-                    print(str(atom) + " ist chiral.")
-                else:   
-                    print(str(atom) + " ist nicht chiral.")
-            else:
-                print(str(atom) + " ist nicht chiral.")
 
 if __name__ == "__main__":
     mol = molekuel_input()
     mol.ausgeben()
     for w in mol.validiere():
         print("Warnung:", w)
-    chiralitaet(mol)
+    mol.chiralitaet()
