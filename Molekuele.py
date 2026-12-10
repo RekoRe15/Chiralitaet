@@ -26,11 +26,11 @@ class Atom:
         self.index = index                #Nummere vo Atom ide Molekül
         self.ordnungszahl = ordnungszahl
 
-    @property
+    @property #es verbindet Symbol zu e bestimmti Ordnigszahl
     def symbol(self):
         return ELEMENTE[self.ordnungszahl][0]
 
-    @property
+    @property #s Gliiche wie oobe, eifach mit de Name vom Atom
     def name(self):
         return ELEMENTE[self.ordnungszahl][1]
 
