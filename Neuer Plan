@@ -1,0 +1,7 @@
+neuer Plan:
+	A. Elementtabelle mit Klassen „Atom“, „Bindung“ und „Molekül“, Eingabe mit Validierung.
+	B. Kandidaten für Stereozentren anhand einfacher Regeln.
+	C. CIP-Rangfolge: zunächst nur nach Ordnungszahl, anschließend unter Berücksichtigung von Verzweigungen und doppelten Atomen.
+	D. R/S-Bestimmung anhand von Koordinaten.
+	E. Spiegelbildtest zur Bestimmung der Gesamtchiralität (meso).
+     D/L-Bestimmung für Aminosäuren und Zucker.
