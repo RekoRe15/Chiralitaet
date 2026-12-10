@@ -156,8 +156,24 @@ def molekuel_input():
 
     return mol
 
+def chiralitaet(mol):
+    #cheggt ob Kohlestoff-Atöm chiral sind
+    for atom in mol.atome:
+        if atom.ordnungszahl == 6:  # numme Kohlestoff
+            nachbarn = mol.nachbarn(atom)
+            if len(nachbarn) == 4:
+                # lueggt ob alli Nochbore anderst sind
+                nachbar_ordnungszahlen = [nachbar.ordnungszahl for nachbar, _ in nachbarn]
+                if len(set(nachbar_ordnungszahlen)) == 4:
+                    print(str(atom) + " ist chiral.")
+                else:   
+                    print(str(atom) + " ist nicht chiral.")
+            else:
+                print(str(atom) + " ist nicht chiral.")
+
 if __name__ == "__main__":
     mol = molekuel_input()
     mol.ausgeben()
     for w in mol.validiere():
         print("Warnung:", w)
+    chiralitaet(mol)
