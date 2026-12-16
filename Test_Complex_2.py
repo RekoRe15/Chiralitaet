@@ -126,6 +126,10 @@ class Molekuel:
                     if len(set(nachbar_ordnungszahlen)) == 4:
                         print(str(atom) + " ist chiral.")
                     else:   
+                        for nachbar in nachbarn:
+                            nachbarn = self.nachbarn(nachbar[0])
+                            nachbar_ordnungszahlen = [nachbar.ordnungszahl for nachbar, _ in nachbarn]
+                            if len(set(nachbar_ordnungszahlen)) #idk bin zu müed defür
                         print(str(atom) + " ist nicht chiral.") 
                             #wenn Nochbore nid alli unterschiedlich sind
                 else:
