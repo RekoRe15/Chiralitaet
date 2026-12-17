@@ -115,26 +115,39 @@ class Molekuel:
     
             print(str(atom) + " " + atom.name + " -> " + nachbarn)
     
-    def chiralitaet(self):
-    #cheggt ob Kohlestoff-Atöm chiral sind
-        for atom in self.atome:
-            if atom.ordnungszahl == 6:  # numme Kohlestoff
-                nachbarn = self.nachbarn(atom)
-                if len(nachbarn) == 4:
-                    # lueggt ob alli Nochbore anderst sind
-                    nachbar_ordnungszahlen = [nachbar.ordnungszahl for nachbar, _ in nachbarn]
-                    if len(set(nachbar_ordnungszahlen)) == 4:
-                        print(str(atom) + " ist chiral.")
-                    else:   
-                        for nachbar in nachbarn:
-                            nachbarn = self.nachbarn(nachbar[0])
-                            nachbar_ordnungszahlen = [nachbar.ordnungszahl for nachbar, _ in nachbarn]
-                            if len(set(nachbar_ordnungszahlen)) #idk bin zu müed defür
-                        print(str(atom) + " ist nicht chiral.") 
-                            #wenn Nochbore nid alli unterschiedlich sind
+    def chiralitaet(self, atom=None, besucht=None):
+    # es goot duurm Atom, zerst lueggt es ob es chiral isch, wenn jo, cheggt es jedi Sphäre
+        if atom is None:
+            for a in self.atome:
+                if a.ordnungszahl == 6 and len(self.nachbarn(a)) == 4:
+                    if self.chiralitaet(a, []):
+                        print(str(a) + " ist chiral.")
+                    else:
+                        print(str(a) + " ist nicht chiral.")
                 else:
-                    print(str(atom) + " ist nicht chiral.") 
-                        #das isch wenn C nid 4 Nochbore het
+                    continue
+            return
+
+        # jetzte lueggt es nach Sphärene, isch rekursiv
+        if besucht is None:
+            besucht = []
+
+        if atom in besucht:
+            return True    # Ring: Substituent zäält als gliich, s bricht d Rekursion ab
+
+        besucht.append(atom)
+
+        # fir alli Substituentene: (Ordnigszaal, Liste vo siini eigeni Substituent-Räng)
+        rang = []
+        for nachbar, _ in self.nachbarn(atom):
+            nachbar_rang = self.chiralitaet(nachbar, besucht)
+            rang.append((nachbar.ordnungszahl, nachbar_rang))
+
+        # alli vier anderst -> chiral
+        if len(set(rang)) == 4:
+            return True
+        else:
+            return False
 
 
 def frage_zahl(text, minimum, maximum):
