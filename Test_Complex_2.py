@@ -42,10 +42,6 @@ class Bindung:
         self.b = atom_b
         self.ordnung = ordnung            # es isch eifach wie viili Bindige es het
 
-    def __repr__(self):
-        SYMBOLE = {1: "-", 2: "=", 3: "#"}
-        return str(self).a+SYMBOLE[self.ordnung]+str(self.b)
-
 class Molekuel:
     def __init__(self):
         self.atome = []                   # Liste vo Atöm
@@ -88,7 +84,7 @@ class Molekuel:
         return ergebnis
 
     def validiere(self):
-        #Giit e Liste vo Warnige zrugg (leer = alles isch guet)
+        #giit e Liste vo Warnige zrugg (leer = alles isch guet)
         warnungen = []
         for atom in self.atome:
             erwartet = ELEMENTE[atom.ordnungszahl][2]
@@ -132,22 +128,28 @@ class Molekuel:
         if besucht is None:
             besucht = []
 
-        if atom in besucht:
-            return True    # Ring: Substituent zäält als gliich, s bricht d Rekursion ab
-
-        besucht.append(atom)
+        #do macht es e Wäg wo es lueggt, wie es wiitergoot
+        pfad = besucht + [atom]
 
         # fir alli Substituentene: (Ordnigszaal, Liste vo siini eigeni Substituent-Räng)
         rang = []
-        for nachbar, _ in self.nachbarn(atom):
-            nachbar_rang = self.chiralitaet(nachbar, besucht)
-            rang.append((nachbar.ordnungszahl, nachbar_rang))
-
-        # alli vier anderst -> chiral
-        if len(set(rang)) == 4:
-            return True
-        else:
-            return False
+        for nachbar, bindung in self.nachbarn(atom):
+            if not besucht or nachbar != besucht[-1]: #s -1 isch zum Atom skippe wo es gsii isch
+                if nachbar in pfad: 
+                    rang.append((nachbar.ordnungszahl, ((0, pfad.index(nachbar)),))) 
+                        #wenn de Nochbor scho vorcho isch, wirds Ring gschlosse
+                else: 
+                    rang.append(self.chiralitaet(nachbar, pfad))
+                        #wenn de Nochbor nit scho vorcho isch, wirds rekursiv added
+            for i in range(bindung-1):
+                rang.append((nachbar.ordnungszahl, ()))
+                    #bii Doppelbindige wird es nomol hinzuegfügt
+        if not besucht:
+            return len(set(rang)) == 4 
+                #set mach doppelt vorchömmendi Branches wäg, also wenn was zwoi mol do isch
+                    #wird len nit 4 sii, also nit chiral
+        return (atom.ordnungszahl, tuple(sorted(rang)))
+            #tuple demit Liste unverändert isch und sortiert
 
 
 def frage_zahl(text, minimum, maximum):
