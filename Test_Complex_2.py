@@ -41,7 +41,7 @@ class Molekul:
         for bindung in self.bindungen:
             if {bindung.a, bindung.b} == {a, b}:
                 raise ValueError(str(a)+" und "+str(b)+" sind schon verbunden")
-        self.bindungen.append(Bindung(a, b, ordnung))
+        self.bindungen.append(Bindungen(a, b, ordnung))
 
     def nachbar(self, atom):
         #Liste vo (Nachbaratom, Bindungsgsordnung).
@@ -141,7 +141,7 @@ def frage_zahl(txt, min, max):
 
 
 def molekuel_input():
-    mol = Molekuel()
+    mol = Molekul()
 
     # Atöm iigää
     anzahl = frage_zahl("Anzahl der Atome: ", 1, 200)
