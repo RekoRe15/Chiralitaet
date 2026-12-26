@@ -1,79 +1,49 @@
-ELEMENTE = { 1:("H", "Wasserstoff", 1), 2:("He", "Helium", 0),
-    3:("Li", "Lithium", None), 4:("Be", "Beryllium", None),
-    5:("B", "Bor", 3), 6:("C", "Kohlenstoff", 4), 7: ("N", "Stickstoff", 3),
-    8:("O", "Sauerstoff", 2), 9:("F", "Fluor", 1), 10:("Ne", "Neon", 0),
-    11:("Na", "Natrium", None), 12:("Mg", "Magnesium", None),
-    13:("Al", "Aluminium", None), 14:("Si", "Silicium", 4),
-    15:("P", "Phosphor", 3), 16:("S", "Schwefel", 2),
-    17:("Cl", "Chlor", 1), 18:("Ar", "Argon", 0), 19: ("K", "Kalium", None),
-    20:("Ca", "Calcium", None), 21:("Sc", "Scandium", None), 
-    22:("Ti", "Titan", None), 23:("V", "Vanadium", None), 
-    24:("Cr", "Chrom", None), 25:("Mn", "Mangan", None),
-    26:("Fe", "Eisen", None), 27:("Co", "Cobalt", None), 
-    28:("Ni", "Nickel", None), 29:("Cu", "Kupfer", None), 
-    30:("Zn", "Zink", None), 31:("Ga", "Gallium", None),  
-    32:("Ge", "Germanium", None), 33:("As", "Arsen", 3), 
-    34:("Se", "Selen", 2), 35:("Br", "Brom", 1), 36:("Kr", "Krypton", 0),
-    }
+ELEMENTE = { 1:("H", "Wasserstoff", 1), 2:("He", "Helium", 0), 3:("Li", "Lithium", None), 4:("Be", "Beryllium", None),5:("B", "Bor", 3), 6:("C", "Kohlenstoff", 4), 7: ("N", "Stickstoff", 3),8:("O", "Sauerstoff", 2), 9:("F", "Fluor", 1), 10:("Ne", "Neon", 0),11:("Na", "Natrium", None), 12:("Mg", "Magnesium", None),13:("Al", "Aluminium", None), 14:("Si", "Silicium", 4),15:("P", "Phosphor", 3), 16:("S", "Schwefel", 2),17:("Cl", "Chlor", 1), 18:("Ar", "Argon", 0), 19: ("K", "Kalium", None),20:("Ca", "Calcium", None), 21:("Sc", "Scandium", None), 22:("Ti", "Titan", None), 23:("V", "Vanadium", None), 24:("Cr", "Chrom", None), 25:("Mn", "Mangan", None),26:("Fe", "Eisen", None), 27:("Co", "Cobalt", None), 28:("Ni", "Nickel", None), 29:("Cu", "Kupfer", None), 30:("Zn", "Zink", None), 31:("Ga", "Gallium", None),  32:("Ge", "Germanium", None), 33:("As", "Arsen", 3), 34:("Se", "Selen", 2), 35:("Br", "Brom", 1), 36:("Kr", "Krypton", 0),}
 
 
 class Atom:
-    def __init__(self, index, ordnungszahl):
-        if ordnungszahl not in ELEMENTE:
-            raise ValueError("Unbekannte Ordnungszahl: "+str(ordnungszahl))
-        self.index = index                #Nummere vo Atom ide Molekül
-        self.ordnungszahl = ordnungszahl
-
-    @property #es verbindet Symbol zu e bestimmti Ordnigszahl
-    def symbol(self):
-        return ELEMENTE[self.ordnungszahl][0]
-
-    @property #s Gliiche wie oobe, eifach mit de Name vom Atom
-    def name(self):
-        return ELEMENTE[self.ordnungszahl][1]
-
-    def __repr__(self):
-        return self.symbol+str(self.index)
+    def __init__(self, nr, ordnungnr):
+        if ordnungnr not in ELEMENTE:
+            raise ValueError("Falsche Ordnungszahl: "+str(ordnungnr))
+        self.index = nr                #Nummere vo Atom ide Molekül
+        self.ordnungnr = ordnungnr
+        self.symbol = ELEMENTE[ordnungnr][0]
+        self.name = ELEMENTE[ordnungnr][1]
 
 
-class Bindung:
-    def __init__(self, atom_a, atom_b, ordnung=1):
-        self.a = atom_a
-        self.b = atom_b
+class Bindungen:
+    def __init__(self, a, b, ordnung= 1):
+        self.a = a
+        self.b = b
         self.ordnung = ordnung            # es isch eifach wie viili Bindige es het
 
-class Molekuel:
+class Molekul:
     def __init__(self):
         self.atome = []                   # Liste vo Atöm
         self.bindungen = []               # Liste vo Bindige
 
-    def atom_adden(self, ordnungszahl):
-        atom = Atom(len(self.atome) + 1, ordnungszahl)
+    def atom_adden(self, ordnugnnr):
+        atom = Atom(len(self.atome) +1, ordnugnnr)
         self.atome.append(atom)
         return atom
 
-    def atom(self, index):
-        if not 1 <= index <= len(self.atome):
-            raise ValueError("Es gibt kein Atom "+str(index))
-        return self.atome[index - 1]
+    def atom(self, nr):
+        if not 1 <= nr <= len(self.atome):
+            raise ValueError("Es gibt kein Atom "+str(nr))
+        return self.atome[nr-1]
 
-    def bindung_adden(self, index_a, index_b, ordnung=1):
-        if index_a == index_b:
+    def bindung_adden(self, nr_a, nr_b, ordnung=1):
+        if nr_a==nr_b:
             raise ValueError("Ein Atom kann nicht mit sich selbst verbunden sein")
         if ordnung not in (1, 2, 3):
             raise ValueError("Bindungsordnung muss 1, 2 oder 3 sein")
-        a, b = self.atom(index_a), self.atom(index_b)
-        if self.bindung_zwischen(a, b):
-            raise ValueError(str(a)+" und "+str(b)+" sind schon verbunden")
-        self.bindungen.append(Bindung(a, b, ordnung))
-
-    def bindung_zwischen(self, a, b):
+        a, b = self.atom(nr_a), self.atom(nr_b)
         for bindung in self.bindungen:
             if {bindung.a, bindung.b} == {a, b}:
-                return bindung
-        return None
+                raise ValueError(str(a)+" und "+str(b)+" sind schon verbunden")
+        self.bindungen.append(Bindung(a, b, ordnung))
 
-    def nachbarn(self, atom):
+    def nachbar(self, atom):
         #Liste vo (Nachbaratom, Bindungsgsordnung).
         ergebnis = []
         for bindung in self.bindungen:
@@ -87,35 +57,35 @@ class Molekuel:
         #giit e Liste vo Warnige zrugg (leer = alles isch guet)
         warnungen = []
         for atom in self.atome:
-            erwartet = ELEMENTE[atom.ordnungszahl][2]
-            summe = sum(ordnung for _, ordnung in self.nachbarn(atom))
-            if erwartet is not None and summe != erwartet:
+            erwartet = ELEMENTE[atom.ordnungsnr][2]
+            sum = sum(ordnung for _, ordnung in self.nachbar(atom))
+            if erwartet is not None and sum != erwartet:
                 warnungen.append(
-                    str(atom)+": Bindungssumme "+str(summe)+", erwartet "+str(erwartet)
+                    str(atom)+": Bindungssumme "+str(sum)+", erwartet "+str(erwartet)
                 )
         return warnungen
 
-    def ausgeben(self): #das isch Funktion zu was uusgää wird
+    def output(self): #das isch Funktion zu was uusgää wird
         for atom in self.atome:
             teile = []                              # leeri Liste
-            for nachbar, ordnung in self.nachbarn(atom):
-                if ordnung == 1:
-                    text = str(nachbar)                  
+            for n, ordnung in self.nachbar(atom):
+                if ordnung==1:
+                    text =str(n)                  
                 else:
-                    text = str(nachbar) + " (Ord. " + str(ordnung) + ")"   
+                    text = str(n) + " (Ord. " + str(ordnung) + ")"   
                 teile.append(text)
     
-            nachbarn = ", ".join(teile)             # Kommas
-            if nachbarn == "":
-                nachbarn = "keine"
+            n= ", ".join(teile)             # Kommas
+            if n =="":
+                n ="keine"
     
-            print(str(atom) + " " + atom.name + " -> " + nachbarn)
+            print(str(atom) + " " + atom.name + " -> " + n)
     
-    def chiralitaet(self, atom=None, besucht=None):
+    def chiralitaet(self, atom=None, gewesen=None):
     # es goot duurm Atom, zerst lueggt es ob es chiral isch, wenn jo, cheggt es jedi Sphäre
         if atom is None:
             for a in self.atome:
-                if a.ordnungszahl == 6 and len(self.nachbarn(a)) == 4:
+                if a.ordnungsnr==6 and len(self.nachbar(a))==4:
                     if self.chiralitaet(a, []):
                         print(str(a) + " ist chiral.")
                     else:
@@ -125,36 +95,36 @@ class Molekuel:
             return
 
         # jetzte lueggt es nach Sphärene, isch rekursiv
-        if besucht is None:
-            besucht = []
+        if gewesen is None:
+            gewesen = []
 
         #do macht es e Wäg wo es lueggt, wie es wiitergoot
-        pfad = besucht + [atom]
+        pfad = gewesen + [atom]
 
         # fir alli Substituentene: (Ordnigszaal, Liste vo siini eigeni Substituent-Räng)
         rang = []
-        for nachbar, bindung in self.nachbarn(atom):
-            if not besucht or nachbar != besucht[-1]: #s -1 isch zum Atom skippe wo es gsii isch
+        for nachbar, bindung in self.nachbar(atom):
+            if not gewesen or nachbar != gewesen[-1]: #s -1 isch zum Atom skippe wo es gsii isch
                 if nachbar in pfad: 
-                    rang.append((nachbar.ordnungszahl, ((0, pfad.index(nachbar)),))) 
+                    rang.append((nachbar.ordnungsnr, ((0, pfad.index(nachbar)),))) 
                         #wenn de Nochbor scho vorcho isch, wirds Ring gschlosse
                 else: 
                     rang.append(self.chiralitaet(nachbar, pfad))
                         #wenn de Nochbor nit scho vorcho isch, wirds rekursiv added
             for i in range(bindung-1):
-                rang.append((nachbar.ordnungszahl, ()))
+                rang.append((nachbar.ordnungsnr, ()))
                     #bii Doppelbindige wird es nomol hinzuegfügt
-        if not besucht:
+        if not gewesen:
             return len(set(rang)) == 4 
                 #set mach doppelt vorchömmendi Branches wäg, also wenn was zwoi mol do isch
                     #wird len nit 4 sii, also nit chiral
-        return (atom.ordnungszahl, tuple(sorted(rang)))
+        return (atom.ordnungsnr, tuple(sorted(rang)))
             #tuple demit Liste unverändert isch und sortiert
 
 
-def frage_zahl(text, minimum, maximum):
+def frage_zahl(txt, min, max):
     while True:
-        eingabe = input(text)
+        eingabe = input(txt)
 
         if not eingabe.isdigit():
             print("Das ist keine Zahl.")
@@ -163,8 +133,8 @@ def frage_zahl(text, minimum, maximum):
 
         zahl = int(eingabe)
 
-        if zahl < minimum or zahl > maximum:
-            print("Die Zahl muss zwischen " + str(minimum) + " und " + str(maximum) + " liegen.")
+        if zahl < min or zahl > max:
+            print("Die Zahl muss zwischen " + str(min) + " und " + str(max) + " liegen.")
             continue
                 #lueggt eifach ob es ide Range isch
         return zahl
@@ -173,14 +143,14 @@ def frage_zahl(text, minimum, maximum):
 def molekuel_input():
     mol = Molekuel()
 
-    # Atöm
+    # Atöm iigää
     anzahl = frage_zahl("Anzahl der Atome: ", 1, 200)
     for i in range(1, anzahl + 1):
         z = frage_zahl("Ordnungszahl von Atom " + str(i) + ": ", 1, 36)
         atom = mol.atom_adden(z)
         print("  -> Atom " + str(i) + " ist " + atom.name)
 
-    # Bindige
+    # Bindige iigää
     anzahl_b = frage_zahl("Anzahl der Bindungen: ", 0, 500)
     for i in range(1, anzahl_b + 1):
         print("Bindung " + str(i) + ":")
@@ -192,9 +162,8 @@ def molekuel_input():
     return mol
 
 
-if __name__ == "__main__":
-    mol = molekuel_input()
-    mol.ausgeben()
-    for w in mol.validiere():
-        print("Warnung:", w)
-    mol.chiralitaet()
+m = molekuel_input()
+m.output()  
+for x in m.validiere():
+    print("Achtung:", x)
+m.chiralitaet()
