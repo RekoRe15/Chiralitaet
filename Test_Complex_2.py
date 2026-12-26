@@ -5,10 +5,12 @@ class Atom:
     def __init__(self, nr, ordnungnr):
         if ordnungnr not in ELEMENTE:
             raise ValueError("Falsche Ordnungszahl: "+str(ordnungnr))
-        self.index = nr                #Nummere vo Atom ide Molekül
+        self.nr = nr                #Nummere vo Atom ide Molekül
         self.ordnungnr = ordnungnr
         self.symbol = ELEMENTE[ordnungnr][0]
         self.name = ELEMENTE[ordnungnr][1]
+    def __str__(self):
+        return self.symbol + str(self.nr)
 
 
 class Bindungen:
@@ -57,11 +59,11 @@ class Molekul:
         #giit e Liste vo Warnige zrugg (leer = alles isch guet)
         warnungen = []
         for atom in self.atome:
-            erwartet = ELEMENTE[atom.ordnungsnr][2]
-            sum = sum(ordnung for _, ordnung in self.nachbar(atom))
-            if erwartet is not None and sum != erwartet:
+            erwartet = ELEMENTE[atom.ordnungnr][2]
+            s = sum(ordnung for _, ordnung in self.nachbar(atom))
+            if erwartet is not None and s != erwartet:
                 warnungen.append(
-                    str(atom)+": Bindungssumme "+str(sum)+", erwartet "+str(erwartet)
+                    str(atom)+": Summe "+str(s)+", erwartet "+str(erwartet)
                 )
         return warnungen
 
@@ -85,7 +87,7 @@ class Molekul:
     # es goot duurm Atom, zerst lueggt es ob es chiral isch, wenn jo, cheggt es jedi Sphäre
         if atom is None:
             for a in self.atome:
-                if a.ordnungsnr==6 and len(self.nachbar(a))==4:
+                if a.ordnungnr==6 and len(self.nachbar(a))==4:
                     if self.chiralitaet(a, []):
                         print(str(a) + " ist chiral.")
                     else:
@@ -106,19 +108,19 @@ class Molekul:
         for nachbar, bindung in self.nachbar(atom):
             if not gewesen or nachbar != gewesen[-1]: #s -1 isch zum Atom skippe wo es gsii isch
                 if nachbar in pfad: 
-                    rang.append((nachbar.ordnungsnr, ((0, pfad.index(nachbar)),))) 
+                    rang.append((nachbar.ordnungnr, ((0, pfad.index(nachbar)),))) 
                         #wenn de Nochbor scho vorcho isch, wirds Ring gschlosse
                 else: 
                     rang.append(self.chiralitaet(nachbar, pfad))
                         #wenn de Nochbor nit scho vorcho isch, wirds rekursiv added
             for i in range(bindung-1):
-                rang.append((nachbar.ordnungsnr, ()))
+                rang.append((nachbar.ordnungnr, ()))
                     #bii Doppelbindige wird es nomol hinzuegfügt
         if not gewesen:
             return len(set(rang)) == 4 
                 #set mach doppelt vorchömmendi Branches wäg, also wenn was zwoi mol do isch
                     #wird len nit 4 sii, also nit chiral
-        return (atom.ordnungsnr, tuple(sorted(rang)))
+        return (atom.ordnungnr, tuple(sorted(rang)))
             #tuple demit Liste unverändert isch und sortiert
 
 
