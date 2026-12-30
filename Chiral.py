@@ -74,14 +74,14 @@ class Molekul:
                 if ordnung==1:
                     text =str(n)                  
                 else:
-                    text = str(n) + " (Ord. " + str(ordnung) + ")"   
+                    text = str(n) + " (" + str(ordnung) + ")"   
                 teile.append(text)
     
             n= ", ".join(teile)             # Kommas
             if n =="":
-                n ="keine"
+                n="keine"
     
-            print(str(atom) + " " + atom.name + " -> " + n)
+            print(str(atom) + " -> " + n)
     
     def chiralitaet(self, atom=None, gewesen=None):
     # es goot duurm Atom, zerst lueggt es ob es chiral isch, wenn jo, cheggt es jedi Sphäre
@@ -90,6 +90,7 @@ class Molekul:
                 if a.ordnungnr==6 and len(self.nachbar(a))==4:
                     if self.chiralitaet(a, []):
                         print(str(a) + " ist chiral mit der Konfiguration "+self.r_oder_s(a))
+                        #wieso printet das numme "ist chiral"???????
                         chiral = True
                     else:
                         print(str(a) + " ist nicht chiral.")
@@ -144,7 +145,8 @@ class Molekul:
         else: 
             return "S."
 
-
+def regeln_print():
+    print("Geben Sie bitte den Molekül so ein, dass die Atome um C im Uhrzeigersinn nummeriert sind.")
 def frage_zahl(txt, min, max):
     while True:
         eingabe = input(txt)
@@ -177,14 +179,14 @@ def molekuel_input():
     anzahl_b = frage_zahl("Anzahl der Bindungen: ", 0, 500)
     for i in range(1, anzahl_b + 1):
         print("Bindung " + str(i) + ":")
-        a = frage_zahl("  Atom A: ", 1, anzahl)
-        b = frage_zahl("  Atom B: ", 1, anzahl)
+        a = frage_zahl(" Atom A: ", 1, anzahl)
+        b = frage_zahl(" Atom B: ", 1, anzahl)
         ordnung = frage_zahl("  Bindungsordnung (1-3): ", 1, 3)
         mol.bindung_adden(a, b, ordnung)
 
     return mol
 
-
+regeln_print()
 m = molekuel_input()
 m.output()  
 for x in m.validiere():
