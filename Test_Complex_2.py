@@ -89,9 +89,11 @@ class Molekul:
             for a in self.atome:
                 if a.ordnungnr==6 and len(self.nachbar(a))==4:
                     if self.chiralitaet(a, []):
-                        print(str(a) + " ist chiral.")
+                        print(str(a) + " ist chiral mit der Konfiguration "+self.r_oder_s(a))
+                        chiral = True
                     else:
                         print(str(a) + " ist nicht chiral.")
+                        chiral = False
                 else:
                     continue
             return
@@ -122,6 +124,25 @@ class Molekul:
                     #wird len nit 4 sii, also nit chiral
         return (atom.ordnungnr, tuple(sorted(rang)))
             #tuple demit Liste unverändert isch und sortiert
+
+    def r_oder_s(self, atom):
+        #I guess zerst Nochbore uuswääle 
+        nachbar = [n for n, bindung in self.nachbar(atom)]
+        #Prioritäte entscheide
+        rang = [self.chiralitaet(n, [atom]) for n in nachbar]
+
+        #wiil ATöm im Uhrzeigersinn iitrage wärde, wird es immer wenn de nöggste Atom 
+            #e höheri CIP-Priorität het, +1. D.h., wenn alli richtig geordnet sind, oder zwoi richtig egordnet sind
+            #(was gnueg sii sött) bliibt es R, wiil im Uhrzeigersinn isch es scho R
+        falsch = 0
+        for i in range(4):
+            for j in range(i + 1, 4):
+                if rang[i] < rang[j]:
+                    falsch += 1
+        if falsch%2 ==0: 
+            return "R."
+        else: 
+            return "S."
 
 
 def frage_zahl(txt, min, max):
